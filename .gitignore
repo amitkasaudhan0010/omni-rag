@@ -13,3 +13,9 @@ storage/
 
 .idea/
 .vscode/
+
+storage/
+.env
+.venv/
+__pycache__/
+*.pyc

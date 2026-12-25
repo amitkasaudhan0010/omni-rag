@@ -35,3 +35,10 @@ python-magic
 
 docling
 pydantic
+
+pandas
+openpyxl
+beautifulsoup4
+python-docx
+python-pptx
+defusedxml
