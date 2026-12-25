@@ -1,4 +1,5 @@
 import asyncio
+from app.vector_store.models import VectorChunk
 
 from logging.config import fileConfig
 

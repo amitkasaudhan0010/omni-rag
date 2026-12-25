@@ -7,6 +7,7 @@ from app.core.lifespan import lifespan
 
 from app.api.router import api_router
 
+from app.vector_store.router import router as retrieval_router
 
 setup_logging()
 
@@ -50,6 +51,11 @@ app.add_middleware(
 
 
 # API versioning
+
+app.include_router(
+    retrieval_router,
+    prefix="/api/v1",
+)
 
 app.include_router(
 
