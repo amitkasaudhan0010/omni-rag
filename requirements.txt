@@ -42,3 +42,6 @@ beautifulsoup4
 python-docx
 python-pptx
 defusedxml
+
+langchain-text-splitters
+tiktoken
