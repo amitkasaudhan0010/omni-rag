@@ -7,7 +7,7 @@ from app.chunking.config import chunking_config
 
 class RecursiveChunkingStrategy(BaseChunkingStrategy):
 
-    def __init__(self, chunk_size: int = chunking_config.chunk_size, overlap: int = chunking_config.chunk_overlap):
+    def __init__(self, chunk_size: int = chunking_config.DEFAULT_CHUNK_SIZE, overlap: int = chunking_config.DEFAULT_CHUNK_OVERLAP):
         self.chunk_size = chunk_size
         self.overlap = overlap
 
@@ -33,8 +33,7 @@ class RecursiveChunkingStrategy(BaseChunkingStrategy):
                     filename=parsed_document.filename,
                     page_number=element.page_number,
                     section_heading=element.section_heading,
-                    chunk_index=chunk_index,
-                    chunk_role="chunk"
+                    chunk_index=chunk_index
                 )
 
                 token_count = len(chunk_text) // 4

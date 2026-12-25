@@ -9,10 +9,10 @@ class ParentChildChunkingStrategy(BaseChunkingStrategy):
 
     def __init__(
         self,
-        parent_size: int = chunking_config.parent_size,
-        parent_overlap: int = chunking_config.parent_overlap,
-        child_size: int = chunking_config.child_size,
-        child_overlap: int = chunking_config.child_overlap
+        parent_size: int = chunking_config.PARENT_CHUNK_SIZE,
+        parent_overlap: int = chunking_config.PARENT_CHUNK_OVERLAP,
+        child_size: int = chunking_config.CHILD_CHUNK_SIZE,
+        child_overlap: int = chunking_config.CHILD_CHUNK_OVERLAP
     ):
         self.parent_size = parent_size
         self.parent_overlap = parent_overlap
@@ -43,7 +43,6 @@ class ParentChildChunkingStrategy(BaseChunkingStrategy):
                     page_number=element.page_number,
                     section_heading=element.section_heading,
                     chunk_index=chunk_index,
-                    chunk_role="parent",
                     extra={"type": "parent"}
                 )
 
@@ -70,7 +69,6 @@ class ParentChildChunkingStrategy(BaseChunkingStrategy):
                         section_heading=element.section_heading,
                         chunk_index=chunk_index,
                         parent_chunk_id=parent_id,
-                        chunk_role="child",
                         extra={"type": "child"}
                     )
 
