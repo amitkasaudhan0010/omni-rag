@@ -15,5 +15,13 @@ class ChunkingEngine:
         else:
             raise ValueError(f"Unknown chunking strategy: {strategy_type}")
 
-    def chunk(self, parsed_document: ParsedDocument) -> list[Chunk]:
-        return self.strategy.chunk(parsed_document)
+    def chunk(self, parsed_document: ParsedDocument, mode: str | None = None, **kwargs) -> list[Chunk]:
+        selected_mode = mode or self.strategy_type
+        if selected_mode == "parent_child":
+            strategy = ParentChildChunkingStrategy(**kwargs)
+        elif selected_mode == "recursive":
+            strategy = RecursiveChunkingStrategy(**kwargs)
+        else:
+            strategy = self.strategy
+
+        return strategy.chunk(parsed_document)

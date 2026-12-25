@@ -6,8 +6,13 @@ from app.embeddings.config import embedding_config
 
 class LocalEmbeddingProvider(BaseEmbeddingProvider):
 
-    def __init__(self, model_name: str = embedding_config.LOCAL_EMBEDDING_MODEL):
-        self.model_name = model_name
+    def __init__(self, model_name_or_config = None):
+        if hasattr(model_name_or_config, "LOCAL_EMBEDDING_MODEL"):
+            self.model_name = model_name_or_config.LOCAL_EMBEDDING_MODEL
+        elif isinstance(model_name_or_config, str):
+            self.model_name = model_name_or_config
+        else:
+            self.model_name = embedding_config.LOCAL_EMBEDDING_MODEL
         self._model = None
 
     @property

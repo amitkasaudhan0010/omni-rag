@@ -16,3 +16,12 @@ class EmbeddingResponse(BaseModel):
     dimension: int
     provider: EmbeddingProviderType
     usage: dict[str, Any] = Field(default_factory=dict)
+
+
+class VectorRecord(BaseModel):
+    chunk_id: UUID
+    tenant_id: UUID
+    dimensions: int
+    vector: list[float]
+    content: str
+    metadata: dict[str, Any] = Field(default_factory=dict)

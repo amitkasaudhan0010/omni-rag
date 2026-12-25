@@ -8,6 +8,14 @@ class EmbeddingConfig(BaseSettings):
     OPENAI_API_KEY: str | None = None
     EMBEDDING_BATCH_SIZE: int = 32
 
+    dimensions: int = 384
+    model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
+    batch_size: int = 32
+
+    @property
+    def provider(self) -> str:
+        return self.EMBEDDING_PROVIDER
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

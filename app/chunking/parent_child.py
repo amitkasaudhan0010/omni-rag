@@ -43,6 +43,7 @@ class ParentChildChunkingStrategy(BaseChunkingStrategy):
                     page_number=element.page_number,
                     section_heading=element.section_heading,
                     chunk_index=chunk_index,
+                    chunk_role="parent",
                     extra={"type": "parent"}
                 )
 
@@ -50,7 +51,8 @@ class ParentChildChunkingStrategy(BaseChunkingStrategy):
                     id=parent_id,
                     content=parent_text,
                     token_count=max(1, len(parent_text) // 4),
-                    metadata=parent_metadata
+                    metadata=parent_metadata,
+                    chunk_role_param="parent"
                 )
                 chunks.append(parent_chunk)
                 chunk_index += 1
@@ -69,13 +71,15 @@ class ParentChildChunkingStrategy(BaseChunkingStrategy):
                         section_heading=element.section_heading,
                         chunk_index=chunk_index,
                         parent_chunk_id=parent_id,
+                        chunk_role="child",
                         extra={"type": "child"}
                     )
 
                     child_chunk = Chunk(
                         content=child_text,
                         token_count=max(1, len(child_text) // 4),
-                        metadata=child_metadata
+                        metadata=child_metadata,
+                        chunk_role_param="child"
                     )
                     chunks.append(child_chunk)
                     chunk_index += 1

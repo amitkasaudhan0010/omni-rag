@@ -45,3 +45,8 @@ defusedxml
 
 langchain-text-splitters
 tiktoken
+
+
+sentence-transformers
+numpy
+openai
