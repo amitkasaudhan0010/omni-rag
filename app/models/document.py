@@ -1,5 +1,5 @@
 import uuid
-
+from sqlalchemy import UniqueConstraint
 from datetime import datetime
 
 from sqlalchemy import (
@@ -23,6 +23,16 @@ from app.db.base import Base
 class Document(Base):
 
     __tablename__ = "documents"
+
+    _table_args__ = (
+
+    UniqueConstraint(
+        "tenant_id",
+        "checksum",
+        name="uq_document_tenant_checksum"
+    ),
+
+)
 
     id: Mapped[uuid.UUID] = mapped_column(
 
