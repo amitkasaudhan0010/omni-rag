@@ -28,3 +28,19 @@ celery
 
 python-dotenv
 httpx
+
+fastapi
+uvicorn[standard]
+
+pydantic
+pydantic-settings
+
+sqlalchemy>=2.0
+psycopg[binary]
+alembic
+
+qdrant-client
+redis
+
+python-dotenv
+httpx

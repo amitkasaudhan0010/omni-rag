@@ -1,15 +1,48 @@
+# Python
 venv/
+.venv/
+env/
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.Python
 
+# Environment variables
 .env
-.DS_Store
+.env.*
+!.env.example
 
-storage/
-*.log
-
-.pytest_cache/
-.coverage
-
+# IDEs and editors
 .idea/
 .vscode/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Application data, storage, and vector DBs
+storage/
+data/
+qdrant_storage/
+vector_db/
+*.log
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# ML / AI experiment tracking
+wandb/
+mlruns/
+.cache/
