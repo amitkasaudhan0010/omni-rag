@@ -48,3 +48,6 @@ httpx
 python-multipart
 aiofiles
 python-magic
+
+docling
+pydantic
