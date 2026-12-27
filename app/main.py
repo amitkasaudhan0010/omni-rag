@@ -6,7 +6,7 @@ from app.core.logging import setup_logging, get_logger
 from app.core.lifespan import lifespan
 
 from app.api.router import api_router
-
+from app.vector_store.router import router as retrieval_router
 
 setup_logging()
 
@@ -58,7 +58,10 @@ app.include_router(
     prefix=settings.API_V1_PREFIX
 
 )
-
+app.include_router(
+    retrieval_router,
+    prefix="/api/v1",
+)
 
 @app.get("/", tags=["Root"])
 async def root():
